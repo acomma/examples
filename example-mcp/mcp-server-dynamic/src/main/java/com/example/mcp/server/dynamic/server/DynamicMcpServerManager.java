@@ -3,21 +3,21 @@ package com.example.mcp.server.dynamic.server;
 import com.example.mcp.server.dynamic.config.DynamicMcpServerProperties;
 import com.example.mcp.server.dynamic.router.DynamicRouterFunctionManager;
 import com.example.mcp.server.dynamic.utils.SpringBeanUtils;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import io.modelcontextprotocol.json.jackson.JacksonMcpJsonMapper;
+import io.modelcontextprotocol.json.jackson3.JacksonMcpJsonMapper;
 import io.modelcontextprotocol.server.McpAsyncServer;
 import io.modelcontextprotocol.server.McpServer;
-import io.modelcontextprotocol.server.transport.WebFluxSseServerTransportProvider;
-import io.modelcontextprotocol.server.transport.WebFluxStreamableServerTransportProvider;
 import io.modelcontextprotocol.spec.McpSchema;
 import org.springframework.ai.mcp.McpToolUtils;
 import org.springframework.ai.mcp.server.common.autoconfigure.properties.McpServerProperties;
+import org.springframework.ai.mcp.server.webflux.transport.WebFluxSseServerTransportProvider;
+import org.springframework.ai.mcp.server.webflux.transport.WebFluxStreamableServerTransportProvider;
 import org.springframework.ai.support.ToolCallbacks;
 import org.springframework.ai.tool.ToolCallback;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.web.reactive.function.server.RouterFunction;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -33,12 +33,12 @@ public class DynamicMcpServerManager implements DisposableBean {
     private static final Map<String, DynamicMcpServerProperties.ServerParameters> ACTIVE_MCP_SERVERS = new ConcurrentHashMap<>();
     private static final Map<String, RouterFunction<?>> ACTIVE_ROUTER_FUNCTIONS = new ConcurrentHashMap<>();
 
-    private final ObjectMapper objectMapper;
+    private final JsonMapper jsonMapper;
     private final DynamicMcpServerProperties dynamicMcpServerProperties;
     private final DynamicRouterFunctionManager dynamicRouterFunctionManager;
 
-    public DynamicMcpServerManager(ObjectMapper objectMapper, DynamicMcpServerProperties dynamicMcpServerProperties, DynamicRouterFunctionManager dynamicRouterFunctionManager) {
-        this.objectMapper = objectMapper;
+    public DynamicMcpServerManager(JsonMapper jsonMapper, DynamicMcpServerProperties dynamicMcpServerProperties, DynamicRouterFunctionManager dynamicRouterFunctionManager) {
+        this.jsonMapper = jsonMapper;
         this.dynamicMcpServerProperties = dynamicMcpServerProperties;
         this.dynamicRouterFunctionManager = dynamicRouterFunctionManager;
     }
@@ -76,7 +76,7 @@ public class DynamicMcpServerManager implements DisposableBean {
             String messageEndpoint = "/" + serverName + "/mcp/message";
             String sseEndpoint = "/" + serverName + "/sse";
             WebFluxSseServerTransportProvider transportProvider = WebFluxSseServerTransportProvider.builder()
-                    .jsonMapper(new JacksonMcpJsonMapper(this.objectMapper))
+                    .jsonMapper(new JacksonMcpJsonMapper(this.jsonMapper))
                     .messageEndpoint(messageEndpoint)
                     .sseEndpoint(sseEndpoint)
                     .keepAliveInterval(Duration.ofHours(24))
@@ -101,7 +101,7 @@ public class DynamicMcpServerManager implements DisposableBean {
         if (serverParameters.getProtocol() == McpServerProperties.ServerProtocol.STREAMABLE) {
             String messageEndpoint = "/" + serverName + "/mcp";
             WebFluxStreamableServerTransportProvider transportProvider = WebFluxStreamableServerTransportProvider.builder()
-                    .jsonMapper(new JacksonMcpJsonMapper(this.objectMapper))
+                    .jsonMapper(new JacksonMcpJsonMapper(this.jsonMapper))
                     .messageEndpoint(messageEndpoint)
                     .keepAliveInterval(Duration.ofHours(24))
                     .disallowDelete(false)

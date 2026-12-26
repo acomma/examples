@@ -18,8 +18,12 @@
             <artifactId>spring-ai-starter-mcp-server-webflux</artifactId>
         </dependency>
         <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webclient</artifactId>
+        </dependency>
+        <dependency>
             <groupId>com.alibaba.cloud.ai</groupId>
-            <artifactId>spring-ai-alibaba-starter-mcp-router</artifactId>
+            <artifactId>spring-ai-alibaba-starter-mcp-gateway</artifactId>
         </dependency>
     </dependencies>
 </project>

@@ -6,8 +6,8 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <!-- 参考：https://sca.aliyun.com/docs/2023/overview/version-explain/ -->
-        <version>3.2.12</version>
+        <!-- 参考：https://java2ai.com/docs/versions -->
+        <version>4.2.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
@@ -31,10 +31,10 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spring-ai.version>1.1.0</spring-ai.version>
-        <spring-ai-alibaba.version>1.0.0.3</spring-ai-alibaba.version>
-        <spring-cloud-alibaba.version>2023.0.3.3</spring-cloud-alibaba.version>
-        <nacos-client.version>3.0.2</nacos-client.version>
+        <spring-ai.version>2.1.1</spring-ai.version>
+        <spring-ai-alibaba-extensions.version>2.1.0.1</spring-ai-alibaba-extensions.version>
+        <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
+        <nacos-client.version>3.1.0</nacos-client.version>
     </properties>
 
     <dependencyManagement>
@@ -48,8 +48,8 @@
             </dependency>
             <dependency>
                 <groupId>com.alibaba.cloud.ai</groupId>
-                <artifactId>spring-ai-alibaba-bom</artifactId>
-                <version>${spring-ai-alibaba.version}</version>
+                <artifactId>spring-ai-alibaba-extensions-bom</artifactId>
+                <version>${spring-ai-alibaba-extensions.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -60,7 +60,7 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <!-- Spring AI Alibaba 1.0.0.3 使用 Nacos 3.0.2，Spring Cloud Alibaba 使用 Nacos 2.4.2 -->
+            <!-- Spring AI Alibaba Extensions 2.1.0.1 使用 Nacos 3.1.0，Spring Cloud Alibaba 使用 Nacos 3.1.1 -->
             <!-- 替换原因参考：https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html -->
             <dependency>
                 <groupId>com.alibaba.nacos</groupId>

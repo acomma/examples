@@ -3,7 +3,6 @@ package com.example.mcp.server.dynamic.config;
 import com.example.mcp.server.dynamic.router.DynamicRouterFunctionManager;
 import com.example.mcp.server.dynamic.server.DynamicMcpServerManager;
 import com.example.mcp.server.dynamic.utils.SpringBeanUtils;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.ApplicationContext;
@@ -13,6 +12,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.server.HandlerFunction;
 import org.springframework.web.reactive.function.server.RouterFunction;
 import org.springframework.web.reactive.function.server.ServerResponse;
+import tools.jackson.databind.json.JsonMapper;
 
 @Configuration
 public class DynamicMcpServerConfiguration implements ApplicationContextAware {
@@ -40,7 +40,7 @@ public class DynamicMcpServerConfiguration implements ApplicationContextAware {
     }
 
     @Bean
-    public DynamicMcpServerManager dynamicMcpServerManager(@Qualifier("mcpServerObjectMapper") ObjectMapper objectMapper, DynamicMcpServerProperties dynamicMcpServerProperties, DynamicRouterFunctionManager dynamicRouterFunctionManager) {
-        return new DynamicMcpServerManager(objectMapper, dynamicMcpServerProperties, dynamicRouterFunctionManager);
+    public DynamicMcpServerManager dynamicMcpServerManager(@Qualifier("mcpServerJsonMapper") JsonMapper jsonMapper, DynamicMcpServerProperties dynamicMcpServerProperties, DynamicRouterFunctionManager dynamicRouterFunctionManager) {
+        return new DynamicMcpServerManager(jsonMapper, dynamicMcpServerProperties, dynamicRouterFunctionManager);
     }
 }
