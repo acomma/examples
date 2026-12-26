@@ -64,7 +64,7 @@ MCP 客户端示例：连接 `mcp-server`，把 MCP 工具交给 DeepSeek 模型
 
 使用前请确保：
 
-1. Nacos 已在 `localhost:8848` 启动，并存在命名空间 `mcp`。默认用户名和密码分别为 `nacos`、`123456`，如与实际环境不同请修改配置。
+1. 已启动 Nacos Server 3.3.0 或更高版本，其地址为 `localhost:8848`，并已创建命名空间 `mcp`。默认用户名和密码分别为 `nacos`、`123456`，如与实际环境不同请修改配置。
 2. Nacos 的 `mcp` 命名空间中已有名为 `mcp-server` 和 `api-server` 的后端服务注册；它们需要是可供网关发现的 MCP 服务，或已配置 MCP 工具映射的普通服务。
 
 启动网关：
@@ -73,7 +73,13 @@ MCP 客户端示例：连接 `mcp-server`，把 MCP 工具交给 DeepSeek 模型
 .\mvnw.cmd -pl mcp-gateway spring-boot:run
 ```
 
-网关的 MCP 地址为 `http://localhost:9090/mcp`（Streamable HTTP），可将 MCP 客户端指向该地址。Nacos 连接信息、命名空间、后端服务名等配置位于 [`mcp-gateway/src/main/resources/application.yml`](mcp-gateway/src/main/resources/application.yml)。
+启动后可使用以下信息接入：
+
+- MCP 地址：`http://localhost:9090/mcp`
+- 传输协议：Streamable HTTP
+- 配置文件：[mcp-gateway 的 application.yml](mcp-gateway/src/main/resources/application.yml)，其中包含 Nacos 连接信息、命名空间、后端服务名等配置。
+
+将 MCP 客户端指向上述 MCP 地址即可使用网关。
 
 > 注意：本仓库的 `mcp-server` 模块未集成 Nacos 注册，仓库中也不包含 `api-server`，因此直接启动它们不会让网关发现后端服务。使用本模块前，请先准备已在 Nacos 注册的后端服务，或自行扩展示例。
 
